@@ -514,3 +514,10 @@ a reward or SPACE WARP screen, the activation waits until running resumes.
   the colour is one clipped blend over the globe per frame (plus a
   brightening pass for the ice world).
 - No gameplay, difficulty, scoring or collision changes.
+
+## No confetti — build 2026.12.24.6
+
+- Remove the confetti from star, Star Chase and Orbital Surge collections:
+  they now burst into a short spray of gold sparks instead.
+- Near-miss sparks, run-clear fireworks, the SPACE WARP burst and the
+  combo tail are unchanged. No gameplay changes.

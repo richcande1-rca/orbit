@@ -1,5 +1,5 @@
 // Orbit: CELEBRATIONS. Small bursts of colour for things the game already
-// recognises: stars burst into confetti, near misses throw a streak of sparks,
+// recognises: stars burst into gold sparks, near misses throw a streak of sparks,
 // a cleared run fires fireworks from the outer orbit, SPACE WARP fills the
 // sky, and a near-miss combo colours Nova's tail (x2 cyan, x3 gold, x4 prism).
 // Purely visual: no scoring, timing, collision or movement changes.
@@ -43,18 +43,8 @@
     addParticle({ kind: "spark", x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life, max: life, color, drag: 2.6 });
   }
 
-  function confetti(x, y, color) {
-    const a = rand(0, TAU);
-    const s = rand(40, 150);
-    addParticle({
-      kind: "confetti", x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 30,
-      life: 1.1, max: 1.1, color, rot: rand(0, TAU), vr: rand(-9, 9), size: rand(2.2, 4), drag: 1.8,
-    });
-  }
-
   function burstStar(x, y) {
-    for (let i = 0; i < amount(22); i++) confetti(x, y, STAR_COLORS[i % STAR_COLORS.length]);
-    for (let i = 0; i < amount(10); i++) spark(x, y, "#fff3b0", 190, 0.4);
+    for (let i = 0; i < amount(18); i++) spark(x, y, STAR_COLORS[i % STAR_COLORS.length], 200, 0.45);
   }
 
   function burstNearMiss() {
@@ -93,7 +83,7 @@
   // --- event hooks -------------------------------------------------------
 
   const originalCheckBonusStar = checkBonusStar;
-  checkBonusStar = function checkBonusStarWithConfetti() {
+  checkBonusStar = function checkBonusStarWithSparks() {
     const before = starsCollected;
     const p = bonusStar && rings[bonusStar.lane] ? pointOnRing(bonusStar.lane, bonusStar.angle) : null;
     originalCheckBonusStar();
@@ -154,7 +144,6 @@
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.life -= dt;
-      if (p.rot !== undefined) p.rot += p.vr * dt;
     }
     for (let i = particles.length - 1; i >= 0; i--) if (particles[i].life <= 0) particles.splice(i, 1);
     for (const s of shocks) s.age += dt;
@@ -224,17 +213,6 @@
       ctx.moveTo(p.x, p.y);
       ctx.lineTo(p.x - p.vx * 0.035, p.y - p.vy * 0.035);
       ctx.stroke();
-    }
-    ctx.globalCompositeOperation = "source-over";
-    for (const p of particles) {
-      if (p.kind !== "confetti") continue;
-      ctx.globalAlpha = Math.max(0, p.life / p.max);
-      ctx.fillStyle = p.color;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillRect(-p.size, -p.size * 0.45, p.size * 2, p.size * 0.9);
-      ctx.restore();
     }
     ctx.restore();
   };
