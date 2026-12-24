@@ -502,3 +502,15 @@ a reward or SPACE WARP screen, the activation waits until running resumes.
   rules as the original LITE hazard: **hitboxes, sizes, speeds and
   collisions are unchanged**, including the mobile size scaling.
 - Star Chase, Orbital Surge and Ringfall still draw their extras on top.
+
+## Cycle worlds — build 2026.12.24.5
+
+- Cycle 1 keeps the blue gas giant. Each later cycle recolours the same
+  rotating planet as a new world: ICE WORLD (Cycle 2), LAVA WORLD,
+  AMBER GIANT, EMERALD WORLD, VIOLET GIANT, then around again.
+- Each world gets a matching atmospheric glow, and the HUD announces it
+  after SPACE WARP ("Cycle 2: ICE WORLD.").
+- The planet's texture, clouds, storm, rotation and rings are unchanged:
+  the colour is one clipped blend over the globe per frame (plus a
+  brightening pass for the ice world).
+- No gameplay, difficulty, scoring or collision changes.
