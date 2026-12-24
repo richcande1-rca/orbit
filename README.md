@@ -450,3 +450,15 @@ a reward or SPACE WARP screen, the activation waits until running resumes.
 - Preserve the existing OVERDRIVE gauge directly **under the music
   volume slider**. No changes to hitboxes, motion, scoring, hazards,
   missions, input handling or the existing power-up logic.
+
+## Run skies — build 2026.12.24.1
+
+- Every run in a cycle now has its own nebula palette: Original (Run 1,
+  unchanged), Lagoon, Sunset, Aurora, Storm, Deep current, Gold dust, Rose,
+  Ice, Event horizon, Ember and Prism (Run 12, before SPACE WARP).
+- Each sky is painted once into a cached background, exactly like the
+  original LITE sky, and cross-faded over 1.6 seconds when the run changes.
+  The next run's sky is painted ahead of time during idle moments.
+- Clouds keep the original positions and similar brightness, so pink debris
+  stays readable against every sky.
+- No changes to gameplay, hazards, collisions, movement, scoring or events.
