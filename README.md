@@ -462,3 +462,15 @@ a reward or SPACE WARP screen, the activation waits until running resumes.
 - Clouds keep the original positions and similar brightness, so pink debris
   stays readable against every sky.
 - No changes to gameplay, hazards, collisions, movement, scoring or events.
+
+## Living rings — build 2026.12.24.2
+
+- The ring Nova is riding glows brighter in her wake: a short brushed arc
+  in that ring's colour, fading behind her.
+- Every hop leaves a ripple of colour where Nova left and where she landed.
+  Refused hops (cooldown, inner orbit) leave none.
+- During play the rings breathe softly at the music's tempo (the same beat
+  length orbit-music.js uses), with a sharp attack and soft decay.
+- Reduced-motion settings skip the breathing and show ripples without growth.
+- Simple canvas strokes under the hazards; no changes to movement,
+  cooldowns, hitboxes, hazards or scoring.

@@ -3,7 +3,7 @@
   titleScreen.className = "title-screen";
   titleScreen.setAttribute("aria-label", "Opening title screen");
 
-  const orbitBuildStamp = "Orbit build 2026.12.24.1";
+  const orbitBuildStamp = "Orbit build 2026.12.24.2";
 
   const skipButton = document.createElement("button");
   skipButton.className = "title-skip";
