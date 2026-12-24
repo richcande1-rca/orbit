@@ -534,3 +534,15 @@ a reward or SPACE WARP screen, the activation waits until running resumes.
   glow, so pink is the one loud colour on the board.
 - Everything is painted once into the cached background; no extra
   per-frame cost and no gameplay changes.
+
+## Back to the original, deep space kept — build 2026.12.24.8
+
+- After playtesting, return Orbit to its original look and feel, keeping
+  only the background: the dark deep-space skies with their faint per-run
+  tint, starfield, Milky Way band and galaxies (`orbit-skies.js`).
+- Removed: living rings (.2), celebrations (.3, .6), debris
+  kinds (.4 and the halo change in .7) and cycle worlds (.5). Playtesting
+  found the ring 3 "satellite junk" looked like the Run 4 Rescue satellite,
+  a hazard resembling a pickup; the original pink hazards return.
+- The removed builds remain in Git history. Gameplay is identical to the
+  original Orbit.
