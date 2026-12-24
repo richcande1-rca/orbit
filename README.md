@@ -489,3 +489,16 @@ a reward or SPACE WARP screen, the activation waits until running resumes.
   rectangles. Reduced-motion settings use about a third as many and two
   fireworks instead of six.
 - Purely visual: no changes to scoring, timing, collisions or movement.
+
+## Debris with character — build 2026.12.24.4
+
+- Each ring now carries its own kind of debris, glowing in that ring's colour:
+  ice shards (ring 1), tumbling rock with glowing cracks (ring 2), satellite
+  junk (ring 3), molten fragments (ring 4), crystal clusters (ring 5) and
+  plasma, the original look (ring 6).
+- Every kind keeps a hot pink core and a pink outline, so danger still reads
+  as pink at a glance. Debris tumbles slowly with its existing wobble.
+- Sprites are painted once and drawn with the same sprite box and size
+  rules as the original LITE hazard: **hitboxes, sizes, speeds and
+  collisions are unchanged**, including the mobile size scaling.
+- Star Chase, Orbital Surge and Ringfall still draw their extras on top.
