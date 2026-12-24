@@ -450,3 +450,67 @@ a reward or SPACE WARP screen, the activation waits until running resumes.
 - Preserve the existing OVERDRIVE gauge directly **under the music
   volume slider**. No changes to hitboxes, motion, scoring, hazards,
   missions, input handling or the existing power-up logic.
+
+## Run skies — build 2026.12.24.1
+
+- Every run in a cycle now has its own nebula palette: Original (Run 1,
+  unchanged), Lagoon, Sunset, Aurora, Storm, Deep current, Gold dust, Rose,
+  Ice, Event horizon, Ember and Prism (Run 12, before SPACE WARP).
+- Each sky is painted once into a cached background, exactly like the
+  original LITE sky, and cross-faded over 1.6 seconds when the run changes.
+  The next run's sky is painted ahead of time during idle moments.
+- Clouds keep the original positions and similar brightness, so pink debris
+  stays readable against every sky.
+- No changes to gameplay, hazards, collisions, movement, scoring or events.
+
+## Living rings — build 2026.12.24.2
+
+- The ring Nova is riding glows brighter in her wake: a short brushed arc
+  in that ring's colour, fading behind her.
+- Every hop leaves a ripple of colour where Nova left and where she landed.
+  Refused hops (cooldown, inner orbit) leave none.
+- During play the rings breathe softly at the music's tempo (the same beat
+  length orbit-music.js uses), with a sharp attack and soft decay.
+- Reduced-motion settings skip the breathing and show ripples without growth.
+- Simple canvas strokes under the hazards; no changes to movement,
+  cooldowns, hitboxes, hazards or scoring.
+
+## Celebrations — build 2026.12.24.3
+
+- Collecting a bonus star, a STAR CHASE target or an ORBITAL SURGE sector
+  bursts into gold confetti and sparks.
+- A near miss throws a short streak of sparks in the ring's colour.
+- A near-miss combo colours Nova's tail: ×2 cyan, ×3 gold, ×4 prism. The
+  combo follows the existing nine-second window and ends on a crash.
+- Clearing a run fires six fireworks from the outer orbit with a white
+  shockwave (they also glow through run cards). SPACE WARP into a new cycle
+  fills the sky with sparks from the planet.
+- Particles are capped at 220 and drawn as short strokes and small
+  rectangles. Reduced-motion settings use about a third as many and two
+  fireworks instead of six.
+- Purely visual: no changes to scoring, timing, collisions or movement.
+
+## Debris with character — build 2026.12.24.4
+
+- Each ring now carries its own kind of debris, glowing in that ring's colour:
+  ice shards (ring 1), tumbling rock with glowing cracks (ring 2), satellite
+  junk (ring 3), molten fragments (ring 4), crystal clusters (ring 5) and
+  plasma, the original look (ring 6).
+- Every kind keeps a hot pink core and a pink outline, so danger still reads
+  as pink at a glance. Debris tumbles slowly with its existing wobble.
+- Sprites are painted once and drawn with the same sprite box and size
+  rules as the original LITE hazard: **hitboxes, sizes, speeds and
+  collisions are unchanged**, including the mobile size scaling.
+- Star Chase, Orbital Surge and Ringfall still draw their extras on top.
+
+## Cycle worlds — build 2026.12.24.5
+
+- Cycle 1 keeps the blue gas giant. Each later cycle recolours the same
+  rotating planet as a new world: ICE WORLD (Cycle 2), LAVA WORLD,
+  AMBER GIANT, EMERALD WORLD, VIOLET GIANT, then around again.
+- Each world gets a matching atmospheric glow, and the HUD announces it
+  after SPACE WARP ("Cycle 2: ICE WORLD.").
+- The planet's texture, clouds, storm, rotation and rings are unchanged:
+  the colour is one clipped blend over the globe per frame (plus a
+  brightening pass for the ice world).
+- No gameplay, difficulty, scoring or collision changes.
