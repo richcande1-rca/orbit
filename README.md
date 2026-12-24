@@ -474,3 +474,18 @@ a reward or SPACE WARP screen, the activation waits until running resumes.
 - Reduced-motion settings skip the breathing and show ripples without growth.
 - Simple canvas strokes under the hazards; no changes to movement,
   cooldowns, hitboxes, hazards or scoring.
+
+## Celebrations — build 2026.12.24.3
+
+- Collecting a bonus star, a STAR CHASE target or an ORBITAL SURGE sector
+  bursts into gold confetti and sparks.
+- A near miss throws a short streak of sparks in the ring's colour.
+- A near-miss combo colours Nova's tail: ×2 cyan, ×3 gold, ×4 prism. The
+  combo follows the existing nine-second window and ends on a crash.
+- Clearing a run fires six fireworks from the outer orbit with a white
+  shockwave (they also glow through run cards). SPACE WARP into a new cycle
+  fills the sky with sparks from the planet.
+- Particles are capped at 220 and drawn as short strokes and small
+  rectangles. Reduced-motion settings use about a third as many and two
+  fireworks instead of six.
+- Purely visual: no changes to scoring, timing, collisions or movement.
