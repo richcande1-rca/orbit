@@ -521,3 +521,16 @@ a reward or SPACE WARP screen, the activation waits until running resumes.
   they now burst into a short spray of gold sparks instead.
 - Near-miss sparks, run-clear fireworks, the SPACE WARP burst and the
   combo tail are unchanged. No gameplay changes.
+
+## Deep space — build 2026.12.24.7
+
+- Darken every run sky: each palette now keeps only a faint share of its
+  colour over a near-black base, with its nebula clouds at about half
+  strength. Runs still change mood, but the sky reads as deep space.
+- Add one shared painted starfield: many small white stars, a few bright
+  stars with four-point glints, a faint diagonal Milky Way band and three
+  distant galaxies (two spirals, one elliptical) kept to the corners.
+- Debris keeps its per-ring shapes but returns to the original danger-pink
+  glow, so pink is the one loud colour on the board.
+- Everything is painted once into the cached background; no extra
+  per-frame cost and no gameplay changes.

@@ -56,6 +56,150 @@
     return (Math.max(1, level | 0) - 1) % SKIES.length;
   }
 
+  // Deep space: each palette keeps only a faint share of its colour over a
+  // near-black base, and every sky shares one painted starfield with a faint
+  // Milky Way band and a few distant galaxies.
+  const DEEP = [2, 3, 10];
+  const TINT_KEEP = 0.3;
+  const CLOUD_KEEP = 0.45;
+
+  function mixWithDeep(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    return "rgb(" + c.map((v, i) => Math.round(DEEP[i] + (v - DEEP[i]) * TINT_KEEP)).join(",") + ")";
+  }
+
+  function dimCloud(rgba) {
+    return rgba.replace(/([\d.]+)\)$/, (m, a) => (parseFloat(a) * CLOUD_KEEP).toFixed(3) + ")");
+  }
+
+  function seeded(seed) {
+    let state = seed >>> 0;
+    return () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state / 4294967296;
+    };
+  }
+
+  function paintGalaxy(g, rnd, x, y, size, tilt, spiral) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(tilt);
+    g.save();
+    g.scale(1, 0.38);
+    const core = g.createRadialGradient(0, 0, 0, 0, 0, size);
+    core.addColorStop(0, "rgba(255,246,228,0.42)");
+    core.addColorStop(0.25, "rgba(210,215,255,0.14)");
+    core.addColorStop(1, "rgba(160,170,255,0)");
+    g.fillStyle = core;
+    g.beginPath();
+    g.arc(0, 0, size, 0, TAU);
+    g.fill();
+    g.restore();
+    if (spiral) {
+      for (const arm of [0, Math.PI]) {
+        for (let t = 0; t < 3.4; t += 0.06) {
+          const r = size * 0.12 * Math.exp(0.55 * t);
+          if (r > size * 1.05) break;
+          const a = t + arm;
+          g.fillStyle = "rgba(215,225,255," + (0.16 * (1 - t / 3.4)).toFixed(3) + ")";
+          g.fillRect(Math.cos(a) * r + (rnd() - 0.5) * 1.5, Math.sin(a) * r * 0.38 + (rnd() - 0.5) * 1.2, 0.9, 0.9);
+        }
+      }
+    }
+    g.restore();
+  }
+
+  let deepSpace = null;
+  function paintDeepSpace() {
+    const layer = document.createElement("canvas");
+    layer.width = Math.max(1, Math.floor(width));
+    layer.height = Math.max(1, Math.floor(height));
+    const g = layer.getContext("2d");
+    if (!g) return null;
+    const rnd = seeded(20261224);
+    const area = width * height;
+    const diagonal = Math.hypot(width, height);
+
+    // Milky Way: a soft diagonal haze, dense with very small stars.
+    const tilt = -0.55;
+    const bx = width * 0.5;
+    const by = height * 0.42;
+    g.save();
+    g.translate(bx, by);
+    g.rotate(tilt);
+    g.scale(1, 0.15);
+    const haze = g.createRadialGradient(0, 0, 0, 0, 0, diagonal * 0.6);
+    haze.addColorStop(0, "rgba(205,212,255,0.075)");
+    haze.addColorStop(0.55, "rgba(170,180,235,0.03)");
+    haze.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = haze;
+    g.beginPath();
+    g.arc(0, 0, diagonal * 0.6, 0, TAU);
+    g.fill();
+    g.restore();
+    const bandStars = Math.round(area / 700);
+    for (let i = 0; i < bandStars; i++) {
+      const along = (rnd() - 0.5) * diagonal;
+      const across = (rnd() + rnd() + rnd() - 1.5) * height * 0.06;
+      const x = bx + Math.cos(tilt) * along - Math.sin(tilt) * across;
+      const y = by + Math.sin(tilt) * along + Math.cos(tilt) * across;
+      g.fillStyle = "rgba(235,240,255," + (0.12 + rnd() * 0.3).toFixed(3) + ")";
+      const r = 0.3 + rnd() * 0.45;
+      g.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+
+    // Field stars: mostly tiny and white, a few larger.
+    const fieldStars = Math.round(area / 1100);
+    const tints = ["255,255,255", "255,255,255", "255,255,255", "220,230,255", "255,240,220"];
+    for (let i = 0; i < fieldStars; i++) {
+      const x = rnd() * width;
+      const y = rnd() * height;
+      const r = rnd() < 0.9 ? 0.3 + rnd() * 0.5 : 0.8 + rnd() * 0.6;
+      g.fillStyle = "rgba(" + tints[i % tints.length] + "," + (0.3 + rnd() * 0.6).toFixed(3) + ")";
+      g.beginPath();
+      g.arc(x, y, r, 0, TAU);
+      g.fill();
+    }
+
+    // A handful of bright stars with a four-point glint.
+    const bright = Math.max(5, Math.round(area / 90000));
+    for (let i = 0; i < bright; i++) {
+      const x = rnd() * width;
+      const y = rnd() * height;
+      const len = 5 + rnd() * 7;
+      const glow = g.createRadialGradient(x, y, 0, x, y, len * 0.8);
+      glow.addColorStop(0, "rgba(255,255,255,0.5)");
+      glow.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = glow;
+      g.fillRect(x - len, y - len, len * 2, len * 2);
+      g.strokeStyle = "rgba(255,255,255,0.45)";
+      g.lineWidth = 0.7;
+      g.beginPath();
+      g.moveTo(x - len, y); g.lineTo(x + len, y);
+      g.moveTo(x, y - len); g.lineTo(x, y + len);
+      g.stroke();
+      g.fillStyle = "#ffffff";
+      g.beginPath();
+      g.arc(x, y, 1.2, 0, TAU);
+      g.fill();
+    }
+
+    // Distant galaxies, kept to the corners, away from the rings.
+    const unit = Math.min(width, height);
+    paintGalaxy(g, rnd, width * 0.13, height * 0.17, unit * 0.07, 0.5, true);
+    paintGalaxy(g, rnd, width * 0.87, height * 0.11, unit * 0.04, -0.3, false);
+    paintGalaxy(g, rnd, width * 0.83, height * 0.88, unit * 0.055, 2.3, true);
+    return layer;
+  }
+
+  function deepSpaceLayer() {
+    if (!deepSpace || deepSpace.w !== width || deepSpace.h !== height) {
+      deepSpace = { w: width, h: height, canvas: paintDeepSpace() };
+    }
+    return deepSpace.canvas;
+  }
+
   function buildSky(index) {
     const sky = SKIES[index];
     const canvasCache = document.createElement("canvas");
@@ -65,7 +209,7 @@
     if (!g) return null;
 
     const gradient = g.createRadialGradient(centerX, centerY, 10, centerX, centerY, Math.max(width, height));
-    [0, 0.29, 0.64, 1].forEach((stop, i) => gradient.addColorStop(stop, sky.core[i]));
+    [0, 0.29, 0.64, 1].forEach((stop, i) => gradient.addColorStop(stop, mixWithDeep(sky.core[i])));
     g.fillStyle = gradient;
     g.fillRect(0, 0, width, height);
 
@@ -74,15 +218,18 @@
       const cy = height * place.y;
       const outer = Math.max(width, height) * place.radius;
       const haze = g.createRadialGradient(cx, cy, 0, cx, cy, outer);
-      haze.addColorStop(0, sky.clouds[i]);
+      haze.addColorStop(0, dimCloud(sky.clouds[i]));
       haze.addColorStop(1, "rgba(0,0,0,0)");
       g.fillStyle = haze;
       g.fillRect(0, 0, width, height);
     });
 
+    const stars = deepSpaceLayer();
+    if (stars) g.drawImage(stars, 0, 0);
+
     for (let i = 0; i < bgStars.length; i++) {
       const star = bgStars[i];
-      g.globalAlpha = 0.48;
+      g.globalAlpha = 0.42;
       g.fillStyle = STAR_COLORS[i % STAR_COLORS.length];
       g.beginPath();
       g.arc(star.x, star.y, star.r, 0, TAU);
@@ -149,6 +296,7 @@
   makeBackground = function makeBackgroundWithRunSkies() {
     originalMakeBackground();
     caches.clear();
+    deepSpace = null;
   };
 
   window.orbitSkyName = () => SKIES[skyIndexForRun()].name;

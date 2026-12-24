@@ -1,6 +1,6 @@
-// Orbit: DEBRIS WITH CHARACTER. Each ring carries its own kind of debris,
-// glowing in that ring's colour around a hot pink core, so danger still reads
-// as pink at a glance. Ring 1 ice shards, ring 2 tumbling rock, ring 3
+// Orbit: DEBRIS WITH CHARACTER. Each ring carries its own kind of debris
+// inside the original pink danger glow, with a hot pink core, so danger still
+// reads as pink at a glance. Ring 1 ice shards, ring 2 tumbling rock, ring 3
 // satellite junk, ring 4 molten fragments, ring 5 crystal clusters, ring 6
 // plasma (the original look). Sprites are cached once and rotated per hazard.
 // Hazard sizes, hitboxes, speeds and collisions are unchanged.
@@ -38,9 +38,10 @@
     const g = sprite.getContext("2d");
     const cx = SIZE / 2;
     const cy = SIZE / 2;
-    g.fillStyle = rgb(c, 0.12);
+    // Danger pink halo, as on the original hazard: pink is the one loud colour.
+    g.fillStyle = "rgba(255,56,112,0.12)";
     g.beginPath(); g.arc(cx, cy, 27, 0, TAU); g.fill();
-    g.fillStyle = rgb(c, 0.24);
+    g.fillStyle = "rgba(255,66,118,0.24)";
     g.beginPath(); g.arc(cx, cy, 19, 0, TAU); g.fill();
     body(g, cx, cy, c);
     g.fillStyle = "rgba(255,82,111,0.95)";
